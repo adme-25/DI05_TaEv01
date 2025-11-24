@@ -12,7 +12,6 @@ export class BarChartComponent  implements OnInit {
   
   @Input() backgroundColorCategorias: string[] = [];
   @Input() borderColorCategorias: string[] = [];
-  @Input() tipoChartSelected: string = "";
 
   public apiData: {categoria: string; totalResults: number}[] = [];
   public chart!: Chart;
@@ -125,6 +124,7 @@ export class BarChartComponent  implements OnInit {
       if (this.chart.data.labels){
         this.chart.data.labels.push(row.categoria);
       }
+      console.log("bartChart: apiData.Length: " + this.apiData.length);
     });
 
     this.chart.data.datasets = Object.values(datasetsByCompany);

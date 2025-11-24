@@ -38,6 +38,7 @@ export class HomePage implements OnInit{
     'rgb(153, 102, 255)',
     'rgb(201, 203, 207)'
   ];
+  borderColorLine: string[] = ['rgb(75, 192, 192)'];
 
   tipoDeChartSeleccionado: string = "bar-chart";
   
@@ -47,15 +48,18 @@ export class HomePage implements OnInit{
     //Mediante el array de categorias, llamamos a la API una vez por cada categoría.
     this.categorias.forEach(categoria => {
       this.gestionApi.cargarCategoria(categoria);
+      console.log("home oninit:" + categoria.toString());
     });
+  
   }
 
     CambioSegmento(event: any){
     this.tipoDeChartSeleccionado = event.detail.value;
     
     this.categorias.forEach(categoria => {
-      this.gestionApi.cargarCategoria(categoria);
-    });
+        this.gestionApi.cargarCategoria(categoria);
+        console.log("home onchange:" + categoria.toString());
+      });
+    }
   }
 
-}

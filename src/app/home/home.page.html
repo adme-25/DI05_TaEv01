@@ -14,5 +14,5 @@
 
 <ion-content [fullscreen]="true">
   <app-bar-chart  *ngIf="tipoDeChartSeleccionado === 'bar-chart'" [borderColorCategorias]="borderColorCat" [backgroundColorCategorias]="backgroundColorCat"></app-bar-chart>
-
+  <app-line-chart *ngIf="tipoDeChartSeleccionado === 'line-chart'" ></app-line-chart>
 </ion-content>
