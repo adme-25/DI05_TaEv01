@@ -13,6 +13,23 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <app-bar-chart  *ngIf="tipoDeChartSeleccionado === 'bar-chart'" [borderColorCategorias]="borderColorCat" [backgroundColorCategorias]="backgroundColorCat"></app-bar-chart>
+  <!-- Mostrar u ocultar componentes según el segmento seleccionado -->
+  <ion-content [fullscreen]="true" *ngIf="tipoDeChartSeleccionado === 'bar-chart'">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <app-bar-chart [borderColorCategorias]="borderColorCat" [backgroundColorCategorias]="backgroundColorCat"></app-bar-chart>
+        </ion-col>
+        <ion-col size="6">
+          <app-line-chart></app-line-chart>
+        </ion-col>
+        <ion-col size="6">
+          <app-pie-chart [backgroundColorCategorias]="backgroundColorCat"></app-pie-chart>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-content>
+
   <app-line-chart *ngIf="tipoDeChartSeleccionado === 'line-chart'" ></app-line-chart>
+  <app-pie-chart *ngIf="tipoDeChartSeleccionado === 'pie-chart'" [backgroundColorCategorias]="backgroundColorCat" ></app-pie-chart>
 </ion-content>

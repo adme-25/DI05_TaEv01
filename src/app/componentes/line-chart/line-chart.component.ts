@@ -10,6 +10,7 @@ import { ApiService } from 'src/app/servicios/api-service';
 })
 export class LineChartComponent  implements OnInit {
 
+
   public apiData: {categoria: string; totalResults: number}[] = [];
   public chart!: Chart;
 
@@ -19,9 +20,9 @@ export class LineChartComponent  implements OnInit {
 
   ngOnInit() {
 
-     console.log("Ejecuta line-chart");
+    console.log("Ejecuta line-chart");
     this.inicializarChart();
-
+    this.gestionApi.limpiarCategorias();
     //Nos suscribimos al observable de tipo BehaviorSubject y cuando este emita un valor, recibiremos una notificación con el nuevo valor.
     this.gestionApi.datos$.subscribe((datos) => {
       if (datos != undefined) {

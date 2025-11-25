@@ -29,4 +29,8 @@ export class ApiService {
       }
     });
   }
+    // Método para limpiar los datos acumulados
+  public limpiarCategorias() {
+    this.datosSubject.next(undefined);
+  }
 }

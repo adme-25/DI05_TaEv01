@@ -24,9 +24,11 @@ export class BarChartComponent  implements OnInit {
     console.log("Ejecuta bar-chart");
     this.inicializarChart();
 
+    this.gestionApi.limpiarCategorias();
     //Nos suscribimos al observable de tipo BehaviorSubject y cuando este emita un valor, recibiremos una notificación con el nuevo valor.
     this.gestionApi.datos$.subscribe((datos) => {
       if (datos != undefined) {
+        
         //Cuando recibimos un valor actualizamos los arrays de nombre y valor de categorias, para guardar el nombre y su valor en las mismas posiciones del array.
         this.apiData.push(datos);
 
@@ -92,7 +94,7 @@ export class BarChartComponent  implements OnInit {
   }
 
   public actualizarChart() {
-
+    console.log("Actualiza bar-chart");
     const datasetsByCompany: { [key: string]: { 
       label: string; 
       data: number[]; 
@@ -124,9 +126,9 @@ export class BarChartComponent  implements OnInit {
       if (this.chart.data.labels){
         this.chart.data.labels.push(row.categoria);
       }
-      console.log("bartChart: apiData.Length: " + this.apiData.length);
+      
     });
-
+    console.log(" BAR_Data.Length: " + this.apiData.length);
     this.chart.data.datasets = Object.values(datasetsByCompany);
     this.chart.update(); 
   }
