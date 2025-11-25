@@ -1,5 +1,5 @@
 import { Component, ElementRef, Input, OnInit, Renderer2 } from '@angular/core';
-import { Chart, registerables, ChartType } from 'chart.js';
+import { Chart, registerables, ChartType, Colors } from 'chart.js';
 import { ApiService } from 'src/app/servicios/api-service';
 
 @Component({
@@ -11,6 +11,7 @@ import { ApiService } from 'src/app/servicios/api-service';
 export class PieChartComponent  implements OnInit {
 
   @Input() backgroundColorCategorias: string[] = [];
+  @Input() borderColorCategorias: string[] = [];
 
   public apiData: {categoria: string; totalResults: number}[] = [];
   public chart!: Chart;
@@ -66,7 +67,8 @@ export class PieChartComponent  implements OnInit {
         plugins: {
           legend: {
             labels: {
-              boxWidth: 5,
+              boxWidth: 10,
+              boxHeight: 10,
               font: {
                 size: 10,
                 weight: 'bold'
@@ -93,12 +95,14 @@ export class PieChartComponent  implements OnInit {
 
     // Colores
     const colores = this.apiData.map((_, index) => this.backgroundColorCategorias[index]);
+    const colors =  this.apiData.map((_, index) => this.borderColorCategorias[index]);
 
     // Un solo dataset
     this.chart.data.datasets = [{
       label: 'Resultados por categoría',
       data: valores,
-      backgroundColor: colores
+      backgroundColor: colores,
+      borderColor: this.apiData.map((_, index) => this.borderColorCategorias[index])
     }];
 
     this.chart.update();

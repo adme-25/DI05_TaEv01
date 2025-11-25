@@ -79,7 +79,7 @@ export class BarChartComponent  implements OnInit {
                 boxHeight: 10,
                 boxWidth: 10,
                 font: {
-                  size: 16,
+                  size: 10,
                   weight: 'bold',
                 },
               },
@@ -109,7 +109,7 @@ export class BarChartComponent  implements OnInit {
 
       if (!datasetsByCompany[categoria]) {
         datasetsByCompany[categoria] = {
-          label: 'Valores de ' + categoria,
+          label: categoria,
           data: [],
           backgroundColor: [this.backgroundColorCategorias[indice]],
           borderColor: [this.borderColorCategorias[indice]],

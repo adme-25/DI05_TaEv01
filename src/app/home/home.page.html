@@ -24,12 +24,12 @@
           <app-line-chart></app-line-chart>
         </ion-col>
         <ion-col size="6">
-          <app-pie-chart [backgroundColorCategorias]="backgroundColorCat"></app-pie-chart>
+          <app-pie-chart [borderColorCategorias]="borderColorCat" [backgroundColorCategorias]="backgroundColorCat"></app-pie-chart>
         </ion-col>
       </ion-row>
     </ion-grid>
   </ion-content>
 
   <app-line-chart *ngIf="tipoDeChartSeleccionado === 'line-chart'" ></app-line-chart>
-  <app-pie-chart *ngIf="tipoDeChartSeleccionado === 'pie-chart'" [backgroundColorCategorias]="backgroundColorCat" ></app-pie-chart>
+  <app-pie-chart *ngIf="tipoDeChartSeleccionado === 'pie-chart'" [borderColorCategorias]="borderColorCat" [backgroundColorCategorias]="backgroundColorCat" ></app-pie-chart>
 </ion-content>
