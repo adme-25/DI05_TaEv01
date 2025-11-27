@@ -10,7 +10,6 @@ import { ApiService } from 'src/app/servicios/api-service';
 })
 export class LineChartComponent  implements OnInit {
 
-
   public apiData: {categoria: string; totalResults: number}[] = [];
   public chart!: Chart;
 
@@ -100,10 +99,9 @@ export class LineChartComponent  implements OnInit {
         tension: 0.1
       }];
 
-      this.chart.data.labels =  this.apiData.map(row => row.categoria);
-      console.log("actualizar lineChart labels: " + this.chart.data.labels.toString);
-      this.chart.data.datasets = datasets;
-      console.log("LineChart: apiData.Length: " + this.apiData.length);
-      this.chart.update();
+    this.chart.data.labels =  this.apiData.map(row => row.categoria);
+    this.chart.data.datasets = datasets;
+
+    this.chart.update();
   }
 }

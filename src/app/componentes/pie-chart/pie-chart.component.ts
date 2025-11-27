@@ -45,7 +45,6 @@ export class PieChartComponent  implements OnInit {
         data: number[];
         backgroundColor: string[];
         borderColor: string[];
-        borderWidth: number;
     }[] = [];
 
     // Creamos la gráfica
@@ -102,7 +101,7 @@ export class PieChartComponent  implements OnInit {
       label: 'Resultados por categoría',
       data: valores,
       backgroundColor: colores,
-      borderColor: this.apiData.map((_, index) => this.borderColorCategorias[index])
+      borderColor: colors
     }];
 
     this.chart.update();

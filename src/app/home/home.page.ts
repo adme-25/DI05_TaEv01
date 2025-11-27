@@ -47,12 +47,10 @@ export class HomePage implements OnInit{
     //Mediante el array de categorias, llamamos a la API una vez por cada categoría.
     this.categorias.forEach(categoria => {
       this.gestionApi.cargarCategoria(categoria);
-      console.log("home oninit:" + categoria.toString());
     });
   }
 
   CambioSegmento(event: any){
-    this.gestionApi.limpiarCategorias();
       this.categorias.forEach(categoria => {
         this.gestionApi.cargarCategoria(categoria);
       });
