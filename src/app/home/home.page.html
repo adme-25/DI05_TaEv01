@@ -1,35 +1,49 @@
-<ion-header [translucent]="true">
-  <ion-segment [value]="tipoDeChartSeleccionado" [(ngModel)]="tipoDeChartSeleccionado" (ionChange)="CambioSegmento($event)" >
-    <ion-segment-button value="bar-chart">
-      bar-chart
-    </ion-segment-button>
-    <ion-segment-button value="line-chart">
-      line-chart
-    </ion-segment-button>
-    <ion-segment-button value="pie-chart">
-      pie-chart
-    </ion-segment-button>
-  </ion-segment>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      Visualización de Datos
+    </ion-title>
+  </ion-toolbar>
+  <ion-button expand="block" (click)="generarPDF()">Generar PDF</ion-button>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <!-- Mostrar u ocultar componentes según el segmento seleccionado -->
-  <ion-content [fullscreen]="true" *ngIf="tipoDeChartSeleccionado === 'bar-chart'">
-    <ion-grid>
-      <ion-row>
-        <ion-col size="6">
-          <app-bar-chart [borderColorCategorias]="borderColorCat" [backgroundColorCategorias]="backgroundColorCat"></app-bar-chart>
-        </ion-col>
-        <ion-col size="6">
-          <app-line-chart></app-line-chart>
-        </ion-col>
-        <ion-col size="6">
-          <app-pie-chart [borderColorCategorias]="borderColorCat" [backgroundColorCategorias]="backgroundColorCat"></app-pie-chart>
-        </ion-col>
-      </ion-row>
-    </ion-grid>
-  </ion-content>
+<ion-content [fullscreen]="true" *ngIf="tipoDeChartSeleccionado === 'bar-chart'">
+  <div #container>
+    <div class="dashboard-content">
 
-  <app-line-chart *ngIf="tipoDeChartSeleccionado === 'line-chart'" ></app-line-chart>
-  <app-pie-chart *ngIf="tipoDeChartSeleccionado === 'pie-chart'" [borderColorCategorias]="borderColorCat" [backgroundColorCategorias]="backgroundColorCat" ></app-pie-chart>
+      <div class="seccion header">
+        <h1>Dashboard</h1>
+      </div>
+
+      <div class="seccion chart">
+        <ion-grid>
+          <ion-row>
+            <ion-col size="4">
+              <app-bar-chart [borderColorCategorias]="borderColorCat" [backgroundColorCategorias]="backgroundColorCat"></app-bar-chart>
+            </ion-col>
+            <ion-col size="4">
+              <app-pie-chart [borderColorCategorias]="borderColorCat" [backgroundColorCategorias]="backgroundColorCat"></app-pie-chart>
+            </ion-col>
+            <ion-col size="4">
+              <app-line-chart></app-line-chart>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+      
+      <div class="seccion list-container">
+        <h1>List</h1>
+        <ul *ngFor="let lista of datosLista">
+          <li>{{lista}}</li>
+        </ul>
+      </div>
+      <div class="table-container">
+        <app-tablas [datosTabla]="datosTablaTab1"></app-tablas>
+      </div>
+      
+    </div>
+  </div>
+
 </ion-content>
+
+
