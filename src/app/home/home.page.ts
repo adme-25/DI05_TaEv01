@@ -165,20 +165,21 @@ export class HomePage implements OnInit{
         /*Se calcula el height dependiendo del width del canvas y su relación con el width. 
          *Esto se hace para que la imagen mantenga dimensiones proporcionales según el width de la página.
          */
-
         let height = canvas.height * (width / canvas.width);
+
         if (currentPageHeight + height >= doc.internal.pageSize.getHeight()) {
           doc.addPage();
           currentPageHeight = headerHeight+footerHeight;
         }
-if (height > doc.internal.pageSize.getHeight()){
-  height = doc.internal.pageSize.getHeight()- (currentPageHeight + footerHeight);
-  
-  doc.addImage(imageData, 'JPG', 0, currentPageHeight - footerHeight, width, height);
-} else {
-  doc.addImage(imageData, 'JPG', 0, currentPageHeight - footerHeight, width, height);
-}
-        //doc.addImage(imageData, 'JPG', 0, currentPageHeight - footerHeight, width, height);
+        //Si el height resultante es mayor que el del doc, se escala en funcion del alto en lugar del ancho
+        if (height > doc.internal.pageSize.getHeight()){
+          height = doc.internal.pageSize.getHeight()- (currentPageHeight + footerHeight);
+          width = canvas.width * (height / canvas.height);
+          doc.addImage(imageData, 'JPG', 0, currentPageHeight - footerHeight, width, height);
+        } else {
+          doc.addImage(imageData, 'JPG', 0, currentPageHeight - footerHeight, width, height);
+        }
+
         currentPageHeight += height;
         contSections++;
         if (contSections === totalSections) {
@@ -194,10 +195,10 @@ if (height > doc.internal.pageSize.getHeight()){
 
   addPageConfig(doc:jsPDF) {
     for (let i = 1; i <= doc.getNumberOfPages(); i++) {
-      // Añadimos la págin
+      // Añadimos la página
       doc.setPage(i);
-     this.encabezadoPagina(doc);
-     this.piePagina(doc,i);
+      this.encabezadoPagina(doc);
+      this.piePagina(doc,i);
     }
   }
 
@@ -216,7 +217,7 @@ if (height > doc.internal.pageSize.getHeight()){
       const imagen = "/assets/icon/icono.png";
       const imgWidth = 60; // Ancho de la imagen
       const imgHeight = 45; // Alto de la imagen
-      const imgX = (doc.internal.pageSize.width /2) - 30; // Posición X de la imagen
+      const imgX = (doc.internal.pageSize.width /2) - 30; // Posición X de la imagen, centrada
       const imgY = 5; // Posición Y de la imagen
       doc.addImage(imagen, "JPG", imgX, imgY, imgWidth, imgHeight);
       // Le asignamos un tamaño a las letras
